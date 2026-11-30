@@ -8,7 +8,7 @@ while True: # Name validation
         print("Please enter a name")
         continue
     break
-print("\n========== KeyBinds ==========\n[BACKSPACE]   | Exit window\n[UP_ARROW]    | Increase bet by 100\n[RIGHT_ARROW] | Increase bet by 10\n[DOWN_ARROW]  | Decrease bet by 100\n[LEFT_ARROW]  | Decrease bet by 10")
+print("\n========== KeyBinds ==========\n[BACKSPACE]   | Exit window\n[UP_ARROW]    | Increase bet by 100\n[RIGHT_ARROW] | Increase bet by 10\n[DOWN_ARROW]  | Decrease bet by 100\n[LEFT_ARROW]  | Decrease bet by 10\n[ENTER]       | Stand and compare cards with the dealer\n1             | Play the first two cards\n3             | Play the third card\n4             | Play the fourth card\n5             | Play the fith card\ne             | Choose the new ace to be 11 (if applicable)\no             | Choose the new ace to be 1 (if applicable)")
 
 #========== Window Creation ==========
 pygame.init()
@@ -20,11 +20,45 @@ bet = 0
 #========== Main Program ==========
 def Main():
     #========== Global Values ==========
-    global chips , bet , name , deckDict
+    global chips , bet , name , deckDict , deck , playerHand , freezeMovement , dealerHand , event , cardsCounter
 
     #========== Functions ==========
-    ...
+    def handValue(who):
+        global playerHand
+        global dealerHand
+        total = 0
+        for i in range(5):
+            if who == "player":
+                total += playerHand[i][1]
+            if who == "dealer":
+                total += dealerHand[i][1]
+        return total
 
+    def givePlayerCard(index):
+        global freezeMovement , playerHand , deck , deckDict , event , cardsCounter
+        playerHand[index] = [deck[index],deckDict[deck[index]]]
+        if playerHand[index][1] == 1:
+            if handValue("player") + 10 == 21:
+                playerHand[index][1] = 11
+            elif handValue("player") + 10 > 21:
+                playerHand[index][1] = 1
+            elif handValue("player") + 10 < 21:
+                freezeMovement = True
+                if event.key == pygame.K_e:
+                    playerHand[index][1] = 11
+                    freezeMovement = False
+                if event.key == pygame.K_o:
+                    playerHand[index][1] = 1
+                    freezeMovement = False
+        cardsCounter += 1
+        if handValue("player") > 21:
+            endGame("loss")
+
+    def endGame(status):
+        if status == "loss":
+            ...
+
+    #========== Screen Creator ==========
     screen = pygame.display.set_mode((1380,1000))
     clock = pygame.time.Clock()
 
@@ -103,6 +137,7 @@ def Main():
     textSettings = pygame.font.Font(None, 50)
     cardsCounter = 0
     freezeBet = False
+    freezeMovement = False
     playerHand = [blank,blank,blank,blank,blank]
     dealerHand = [blank,blank,blank,blank,blank]
 
@@ -150,6 +185,17 @@ def Main():
                         else:
                             chips += 10
                             bet -= 10
+                if not freezeMovement:
+                    if event.key == pygame.K_1 and cardsCounter == 0: # shows first card
+                        freezeBet = True
+                        givePlayerCard(0)
+                        givePlayerCard(1)
+                    if event.key == pygame.K_3 and cardsCounter == 2:
+                        givePlayerCard(2)
+                    if event.key == pygame.K_4 and cardsCounter == 3:
+                        givePlayerCard(3)
+                    if event.key == pygame.K_5 and cardsCounter == 4:
+                        givePlayerCard(4)
 
         #--- Start of each frame initialisations ---
         screen.fill(BG_YELLOW)
@@ -165,7 +211,6 @@ def Main():
         for i in range(5):
             screen.blit(playerHand[i][0],PLAYER_COORDS[i])
             screen.blit(dealerHand[i][0],DEALER_COORDS[i])
-        
 
         #========== End of each frame lines ==========
         pygame.display.flip()
@@ -174,5 +219,6 @@ def Main():
 #========== Game Running ==========
 while not bet + chips == 0:
     Main()
+
 print("Thanks for playing\nYou can suggest new game ideas or found bugs at https://forms.gle/wBqDsYA1d9fx4rbX8")
 pygame.quit()
