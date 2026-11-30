@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harley's Website</title>
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./navbar.css">
+    <link rel="stylesheet" href="./pyBlackjack.css">
+    <link rel="stylesheet" href="./pygameCircleMovement.css">
+    <link rel="stylesheet" href="./suggestionBox.css">
+</head>
+<body>
+    <div id="navBase">
+        <button id="webName" command="show-modal" commandFor="suggestionSpreadsheet">Harley's Website</button>
+        <div id="content">
+            <a href="https://github.com/harleysmith0901/projectsRepository/tree/main" target="_blank">Git Hub</a>
+            <div class="separator"></div>
+            <a href="./index.html#pythonBlackjack">Python Blackjack</a>
+            <div class="separator"></div>
+            <a href="./index.html#pygameCircleMovement">Pygame Movement</a>
+            <div class="separator"></div>
+            <a href="./index.html#suggestion">Suggestion Box</a>
+        </div>
+    </div>
+    
+    <div id="pythonBlackjack" class="marker"></div>
+    <div id="pyBlackjackBase">
+        <div id="title">Python Blackjack</div>
+        <iframe src="https://onecompiler.com/python/45aryecus" loading="lazy"></iframe>
+    </div>
+
+    <div id="pygameCircleMovement" class="marker"></div>
+    <div id="pygameCircleMovementBase">
+        <div id="title">Pygame Movement</div>
+        <iframe id="blackjack" src="https://onecompiler.com/pygame/45arxyfex" style="border:0;border-radius:8px;overflow:hidden" loading="lazy" allow="clipboard-write" allow="fullscreen"></iframe>
+    </div>
+
+    <div id="suggestion" class="marker"></div>
+    <div id="suggestionBoxBase">
+        <div id="title">Suggestion Box</div>
+        <iframe src="https://forms.gle/wBqDsYA1d9fx4rbX8" style="border:0;border-radius:8px;overflow:hidden" loading="lazy" allow="clipboard-write"></iframe>
+        <dialog id="suggestionSpreadsheet">
+            <div id="title">Suggestions</div>
+            <iframe id="blackjack" src="https://docs.google.com/spreadsheets/d/1eL6V_M7a9tQLDvqhp8CTEX3jUa7Ee0Pm_tjY3qIYw4I/edit?usp=sharing" style="border:0;border-radius:8px;overflow:hidden" loading="lazy" allow="clipboard-write"></iframe>
+            <button id="exit" command="close" commandFor="suggestionSpreadsheet">Exit</button>
+        </dialog>
+    </div>
+</body>
+</html>
