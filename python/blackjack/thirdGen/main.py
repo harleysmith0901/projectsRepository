@@ -3,12 +3,12 @@ import pygame , time , random
 #========== Terminal Output ==========
 print("")
 while True: # Name validation
-    name = (input("Enter the user's name: ").strip().title()) + "'s "
-    if name == "'s ":
+    name = (input("Enter the user's name: ").strip().title()) + "'s          Chips: "
+    if name == "'s          Chips: ":
         print("Please enter a name")
         continue
     break
-print("\n========== KeyBinds ==========\n[BACKSPACE] | Exit window\n[UP_ARROW] | Increase bet by 100\n[RIGHT_ARROW] | Increase bet by 10\n[DOWN_ARROW] | Decrease bet by 100\n[LEFT_ARROW] | Decrease bet by 10")
+print("\n========== KeyBinds ==========\n[BACKSPACE]   | Exit window\n[UP_ARROW]    | Increase bet by 100\n[RIGHT_ARROW] | Increase bet by 10\n[DOWN_ARROW]  | Decrease bet by 100\n[LEFT_ARROW]  | Decrease bet by 10")
 
 #========== Window Creation ==========
 pygame.init()
@@ -20,7 +20,7 @@ bet = 0
 #========== Main Program ==========
 def Main():
     #========== Global Values ==========
-    global chips , bet , name
+    global chips , bet , name , deckDict
 
     #========== Functions ==========
     ...
@@ -28,14 +28,84 @@ def Main():
     screen = pygame.display.set_mode((1380,1000))
     clock = pygame.time.Clock()
 
-    #========== Pre-Game Variable Initialisations ==========
-    running = True
-    bet = 0
-    textSettings = pygame.font.Font(None, 50)
+    #========== Card Initialisations ==========
+    deckDict = {pygame.image.load("./cardPNG's/blank.png"):0}
+    def createCard(imageID,value):
+        global deckDict
+        imageID = pygame.image.load(f"./cardPNG's/{imageID}.png")
+        deckDict.update({imageID:value})
+        return [imageID,value]
+    blank = [pygame.image.load("./cardPNG's/blank.png"),0]
+    clubs_A = createCard("clubs_A",1)
+    clubs_2 = createCard("clubs_2",2)
+    clubs_3 = createCard("clubs_3",3)
+    clubs_4 = createCard("clubs_4",4)
+    clubs_5 = createCard("clubs_5",5)
+    clubs_6 = createCard("clubs_6",6)
+    clubs_7 = createCard("clubs_7",7)
+    clubs_8 = createCard("clubs_8",8)
+    clubs_9 = createCard("clubs_9",9)
+    clubs_10 = createCard("clubs_10",10)
+    clubs_J = createCard("clubs_J",10)
+    clubs_Q = createCard("clubs_Q",10)
+    clubs_K = createCard("clubs_K",10)
+    diamonds_A = createCard("diamonds_A",1)
+    diamonds_2 = createCard("diamonds_2",2)
+    diamonds_3 = createCard("diamonds_3",3)
+    diamonds_4 = createCard("diamonds_4",4)
+    diamonds_5 = createCard("diamonds_5",5)
+    diamonds_6 = createCard("diamonds_6",6)
+    diamonds_7 = createCard("diamonds_7",7)
+    diamonds_8 = createCard("diamonds_8",8)
+    diamonds_9 = createCard("diamonds_9",9)
+    diamonds_10 = createCard("diamonds_10",10)
+    diamonds_J = createCard("diamonds_J",10)
+    diamonds_Q = createCard("diamonds_Q",10)
+    diamonds_K = createCard("diamonds_K",10)
+    hearts_A = createCard("hearts_A",1)
+    hearts_2 = createCard("hearts_2",2)
+    hearts_3 = createCard("hearts_3",3)
+    hearts_4 = createCard("hearts_4",4)
+    hearts_5 = createCard("hearts_5",5)
+    hearts_6 = createCard("hearts_6",6)
+    hearts_7 = createCard("hearts_7",7)
+    hearts_8 = createCard("hearts_8",8)
+    hearts_9 = createCard("hearts_9",9)
+    hearts_10 = createCard("hearts_10",10)
+    hearts_J = createCard("hearts_J",10)
+    hearts_Q = createCard("hearts_Q",10)
+    hearts_K = createCard("hearts_K",10)
+    spades_A = createCard("spades_A",1)
+    spades_2 = createCard("spades_2",2)
+    spades_3 = createCard("spades_3",3)
+    spades_4 = createCard("spades_4",4)
+    spades_5 = createCard("spades_5",5)
+    spades_6 = createCard("spades_6",6)
+    spades_7 = createCard("spades_7",7)
+    spades_8 = createCard("spades_8",8)
+    spades_9 = createCard("spades_9",9)
+    spades_10 = createCard("spades_10",10)
+    spades_J = createCard("spades_J",10)
+    spades_Q = createCard("spades_Q",10)
+    spades_K = createCard("spades_K",10)
+    deck = list(deckDict.keys())
+    random.shuffle(deck)
+
+    #========== Pre-Round Variable Initialisations ==========
     WHITE = (255,255,255)
     BG_GREEN = (50,160,75)
     BG_YELLOW = (200,200,50)
     L_BLUE = (75,150,225)
+    PLAYER_COORDS = ((35,630),(302,630),(569,630),(836,630),(1103,630))
+    DEALER_COORDS = ((35,35),(302,35),(569,35),(836,35),(1103,35))
+    running = True
+    bet = 0
+    textSettings = pygame.font.Font(None, 50)
+    cardsCounter = 0
+    freezeBet = False
+    playerHand = [blank,blank,blank,blank,blank]
+    dealerHand = [blank,blank,blank,blank,blank]
+
     #========== Actual Game ==========
     while running:
         for event in pygame.event.get():
@@ -50,12 +120,52 @@ def Main():
                     bet = 0
                     running = False
                     return
+                
+                if not freezeBet: # Bet changing
+                    if event.key == pygame.K_UP or event.key == pygame.K_w: # +100
+                        if chips - 100 < 0:
+                            bet += chips
+                            chips = 0
+                        else:
+                            bet += 100
+                            chips -= 100
+                    if event.key == pygame.K_RIGHT or event.key == pygame.K_d: # +10
+                        if chips - 10 < 0:
+                            bet += chips
+                            chips = 0
+                        else:
+                            bet += 10
+                            chips -= 10                        
+                    if event.key == pygame.K_DOWN or event.key == pygame.K_s: # -100
+                        if bet - 100 < 0:
+                            chips += bet
+                            bet = 0
+                        else:
+                            chips += 100
+                            bet -= 100
+                    if event.key == pygame.K_LEFT or event.key == pygame.K_a: # -10
+                        if bet - 10 < 0:
+                            chips += bet
+                            bet = 0
+                        else:
+                            chips += 10
+                            bet -= 10
 
         #--- Start of each frame initialisations ---
         screen.fill(BG_YELLOW)
         pygame.draw.polygon(screen,BG_GREEN,((10,10),(10,990),(1370,990),(1370,10)))
         pygame.display.set_caption("Harley's Blackjack v3.0 (In Development)")
-        bet = 0
+        displayName = textSettings.render(f"{name}{chips}",True,WHITE)
+        displayBet = textSettings.render(f"Bet: {bet}",True,WHITE)
+        displayDealerName = textSettings.render("Dealer",True,WHITE)
+        screen.blit(displayName,(60,550))
+        screen.blit(displayBet,(60,590))
+        screen.blit(displayDealerName,(60,390))
+        #--- Display playe / dealer hand ---
+        for i in range(5):
+            screen.blit(playerHand[i][0],PLAYER_COORDS[i])
+            screen.blit(dealerHand[i][0],DEALER_COORDS[i])
+        
 
         #========== End of each frame lines ==========
         pygame.display.flip()
