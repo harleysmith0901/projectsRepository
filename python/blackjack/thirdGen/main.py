@@ -9,6 +9,7 @@ while True: # Name validation
         continue
     break
 print("\n========== KeyBinds ==========\n[BACKSPACE]   | Exit window\n[UP_ARROW]    | Increase bet by 100\n[RIGHT_ARROW] | Increase bet by 10\n[DOWN_ARROW]  | Decrease bet by 100\n[LEFT_ARROW]  | Decrease bet by 10\n[ENTER]       | Stand and compare cards with the dealer\n1             | Play the first two cards\n3             | Play the third card\n4             | Play the fourth card\n5             | Play the fith card\ne             | Choose the new ace to be 11 (if applicable)\no             | Choose the new ace to be 1 (if applicable)")
+time.sleep(5)
 
 #========== Window Creation ==========
 pygame.init()
@@ -20,7 +21,7 @@ bet = 0
 #========== Main Program ==========
 def Main():
     #========== Global Values ==========
-    global chips , bet , name , deckDict , deck , playerHand , freezeMovement , dealerHand , event , cardsCounter , resultStatus , textSettings , running , roundOver , PLAYER_COORDS , DEALER_COORDS
+    global chips , bet , name , deckDict , deck , playerHand , freezeMovement , dealerHand , event , cardsCounter , resultStatus , textSettings , running , roundOver , PLAYER_COORDS , DEALER_COORDS , deckIndex
 
     #========== Functions ==========
     def handValue(who):
@@ -35,8 +36,9 @@ def Main():
         return total
 
     def givePlayerCard(index):
-        global freezeMovement , playerHand , deck , deckDict , event , cardsCounter , PLAYER_COORDS
-        playerHand[index] = [deck[index],deckDict[deck[index]]]
+        global freezeMovement , playerHand , deck , deckDict , event , cardsCounter , PLAYER_COORDS , deckIndex
+        playerHand[index] = [deck[deckIndex] , deckDict[deck[deckIndex]]]
+        deckIndex += 1
         showCards()
         pygame.display.flip()
         if playerHand[index][1] == 1:
@@ -61,6 +63,11 @@ def Main():
                                 deckDict[playerHand[index][0]] = 1
                                 freezeMovement = False
                                 pendingAce = False
+                            elif aceEvent.key == pygame.K_BACKSPACE:
+                                chips = 0
+                                bet = 0
+                                running = False
+                                return
         cardsCounter += 1
         pygame.display.flip()
         checkStatus()
@@ -82,16 +89,17 @@ def Main():
             endgame("loss")
         elif handValue("player") == 21:
             checkAgainstDealer()
+        if handLength("player") == 5:
+            checkAgainstDealer()
 
     def addDealer():
-        global dealerHand , playerHand , deckDict , deck , freezeMovement
+        global dealerHand , playerHand , deckDict , deck , freezeMovement , deckIndex
         freezeMovement = True
         slot = handLength("dealer")
-        deckIndex = 5 + slot
-        while handValue("dealer") < 17 and slot < 5 and deckIndex < len(deck):
+        while handValue("dealer") < 17 and slot < 5 and deckIndex < len(deck) - 2:
             dealerHand[slot] = [deck[deckIndex] , deckDict[deck[deckIndex]]]
             if dealerHand[slot][1] == 1:
-                if handValue("dealer") + 10 <= 21:
+                if handValue("dealer") + 10 >= 17 and handValue("dealer") + 10 <= 21:
                     dealerHand[slot][1] = 11
             slot += 1
             deckIndex += 1
@@ -224,6 +232,7 @@ def Main():
     bet = 0
     textSettings = pygame.font.Font(None, 50)
     cardsCounter = 0
+    deckIndex = 0
     freezeBet = False
     freezeMovement = False
     playerHand = [blank,blank,blank,blank,blank]
@@ -235,13 +244,13 @@ def Main():
     #========== Actual Game ==========
     while running:
         for event in pygame.event.get():
-            if event.type == pygame.QUIT: # Quits the window if terminal closes
+            if event.type == pygame.QUIT: # Quits the window if terminal closes
                 chips = 0
                 bet = 0
                 running = False 
                 return
             if event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_BACKSPACE: # Quits the window if [BACKSPACE] is pressed
+                if event.key == pygame.K_BACKSPACE: # Quits the window if [BACKSPACE] is pressed
                     chips = 0
                     bet = 0
                     running = False
@@ -278,7 +287,7 @@ def Main():
                             bet -= 10
 
                 if not freezeMovement:
-                    if event.key == pygame.K_1 and cardsCounter == 0 and not freezeMovement: # shows first card
+                    if event.key == pygame.K_1 and cardsCounter == 0 and not freezeMovement: # shows first card
                         freezeBet = True
                         playerHand[0] , playerHand[1]= [deck[0] , deckDict[deck[0]]] , [deck[1] , deckDict[deck[1]]]
                         if deckDict[temporaryDealer[0]] == 10 or deckDict[temporaryDealer[0]] == 1:
