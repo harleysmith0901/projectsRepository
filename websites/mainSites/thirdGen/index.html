@@ -17,7 +17,7 @@
         <div id="content">
             <a href="https://github.com/harleysmith0901/projectsRepository/tree/main" target="_blank">Git Hub</a>
             <div class="separator"></div>
-            <a href="./thirdGen.zip" class="allowLonger">Download .ZIP File For Pygame Blackjack</a>
+            <button class="allowLonger" command="show-modal" commandFor="downloadBlackjack">Download .ZIP File For Pygame Blackjack</button>
             <div class="separator"></div>
             <a href="./index.html#pythonBlackjack">Python Blackjack</a>
             <div class="separator"></div>
@@ -31,6 +31,12 @@
     <div id="pyBlackjackBase">
         <div id="title">Python Blackjack</div>
         <iframe src="https://onecompiler.com/python/45aryecus" loading="lazy"></iframe>
+        <dialog id="downloadBlackjack">
+            <div id="title">Confirm Download</div><br><br><br>
+            <div><a href="./thirdGen.zip">Click Here To Download The Blackjack Folder</a></div><br><br><br>
+            <div><a href="https://github.com/harleysmith0901/projectsRepository/blob/main/python/blackjack/thirdGen/README.md" target="_blank">Click Here For A Tutorial On How To Run The Python File</a></div><br><br><br>
+            <button command="close" commandFor="downloadBlackjack" id="exit">Exit</button>
+        </dialog>
     </div>
 
     <div id="pygameCircleMovement" class="marker"></div>

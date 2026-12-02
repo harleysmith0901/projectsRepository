@@ -63,6 +63,7 @@
     border-radius: 10px;
     background-color: rgb(125, 25, 25);    
     font-weight: bolder;
+    padding: auto;
 }
 #suggestionBoxBase #suggestionSpreadsheet #exit:hover{
     background-color: rgb(150,50,50);
