@@ -20,7 +20,7 @@ bet = 0
 #========== Main Program ==========
 def Main():
     #========== Global Values ==========
-    global chips , bet , name , deckDict , deck , playerHand , freezeMovement , dealerHand , event , cardsCounter
+    global chips , bet , name , deckDict , deck , playerHand , freezeMovement , dealerHand , event , cardsCounter , resultStatus , textSettings , running , roundOver , PLAYER_COORDS , DEALER_COORDS
 
     #========== Functions ==========
     def handValue(who):
@@ -35,8 +35,10 @@ def Main():
         return total
 
     def givePlayerCard(index):
-        global freezeMovement , playerHand , deck , deckDict , event , cardsCounter
+        global freezeMovement , playerHand , deck , deckDict , event , cardsCounter , PLAYER_COORDS
         playerHand[index] = [deck[index],deckDict[deck[index]]]
+        showCards()
+        pygame.display.flip()
         if playerHand[index][1] == 1:
             if handValue("player") + 10 == 21:
                 playerHand[index][1] = 11
@@ -44,29 +46,73 @@ def Main():
                 playerHand[index][1] = 1
             elif handValue("player") + 10 < 21:
                 freezeMovement = True
-                if event.key == pygame.K_e:
-                    playerHand[index][1] = 11
-                    freezeMovement = False
-                if event.key == pygame.K_o:
-                    playerHand[index][1] = 1
-                    freezeMovement = False
+                pendingAce = True
+                showCards()
+                while pendingAce:
+                    for aceEvent in pygame.event.get():
+                        if aceEvent.type == pygame.KEYDOWN:
+                            if aceEvent.key == pygame.K_e:
+                                playerHand[index][1] = 11
+                                deckDict[playerHand[index][0]] = 11
+                                freezeMovement = False
+                                pendingAce = False
+                            elif aceEvent.key == pygame.K_o:
+                                playerHand[index][1] = 1
+                                deckDict[playerHand[index][0]] = 1
+                                freezeMovement = False
+                                pendingAce = False
         cardsCounter += 1
+        pygame.display.flip()
         checkStatus()
 
-    def checkDealer():
+    def addDealer():
         global dealerHand , playerHand , deckDict , deck , freezeMovement
         freezeMovement = True
+        if handValue("dealer") < 17:
+            ...
+
+    def handLength(who):
+        global dealerHand , playerHand
+        if who == "player":
+            array = playerHand.copy()
+        elif who == "dealer":
+            array = dealerHand.copy()
+        length = 0
+        for i in range(5):
+            if not array[i][1] == 0:
+                length += 1
+        return length
 
     def checkStatus():
         global playerHand
         if handValue("player") > 21:
             endgame("loss")
         elif handValue("player") == 21:
-            checkDealer()
+            addDealer()
     
-    def endgame():
-        global freezeMovement
+    def endgame(status):
+        global freezeMovement , resultStatus , chips , bet , textSettings , running , roundOver
         freezeMovement = True
+        if status == "loss":
+            resultStatus = "Loss"
+        elif status == "tie":
+            resultStatus = "Draw"
+            chips += bet
+        elif status == "win":
+            resultStatus = "Win"
+        pygame.draw.polygon(screen,L_BLUE,((569,525),(569,475),(811,475),(811,525)))
+        if resultStatus == "Loss":
+            screen.blit(textSettings.render(resultStatus,True,WHITE),(650,485))
+        pygame.display.flip()
+        time.sleep(5)
+        roundOver = True
+
+    def showCards():
+        global playerHand , PLAYER_COORDS , dealerHand , DEALER_COORDS
+        for i in range(5):
+            screen.blit(playerHand[i][0],PLAYER_COORDS[i])
+            screen.blit(dealerHand[i][0],DEALER_COORDS[i])
+        pygame.display.flip()
 
     #========== Screen Creator ==========
     screen = pygame.display.set_mode((1380,1000))
@@ -150,6 +196,9 @@ def Main():
     freezeMovement = False
     playerHand = [blank,blank,blank,blank,blank]
     dealerHand = [blank,blank,blank,blank,blank]
+    temporaryDealer = [deck[-1],deck[-2]]
+    resultStatus = ""
+    roundOver = False
 
     #========== Actual Game ==========
     while running:
@@ -195,11 +244,16 @@ def Main():
                         else:
                             chips += 10
                             bet -= 10
+
                 if not freezeMovement:
                     if event.key == pygame.K_1 and cardsCounter == 0 and not freezeMovement: # shows first card
                         freezeBet = True
+                        playerHand[0] , playerHand[1] = [deck[0],deckDict[deck[0]]] , [deck[1],deckDict[deck[1]]]
                         givePlayerCard(0)
                         givePlayerCard(1)
+                        if deckDict[temporaryDealer[0]] == 10 or deckDict[temporaryDealer[0]] == 1:
+                            deck[-1] , deck[-2] = deck[-2] , deck[-1]
+                        dealerHand[0] = [deck[-1] , deckDict[deck[-1]]]
                     if event.key == pygame.K_3 and cardsCounter == 2 and not freezeMovement:
                         givePlayerCard(2)
                     if event.key == pygame.K_4 and cardsCounter == 3 and not freezeMovement:
@@ -220,14 +274,18 @@ def Main():
         screen.blit(displayName,(60,550))
         screen.blit(displayBet,(60,590))
         screen.blit(displayDealerName,(60,390))
-        #--- Display playe / dealer hand ---
+        #--- Display player / dealer hand ---
+        showCards()
         for i in range(5):
             screen.blit(playerHand[i][0],PLAYER_COORDS[i])
             screen.blit(dealerHand[i][0],DEALER_COORDS[i])
+        pygame.display.flip()
 
         #========== End of each frame lines ==========
         pygame.display.flip()
         clock.tick(60)
+        if roundOver:
+            break
 
 #========== Game Running ==========
 while not bet + chips == 0:
