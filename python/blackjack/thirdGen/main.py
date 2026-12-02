@@ -65,12 +65,6 @@ def Main():
         pygame.display.flip()
         checkStatus()
 
-    def addDealer():
-        global dealerHand , playerHand , deckDict , deck , freezeMovement
-        freezeMovement = True
-        if handValue("dealer") < 17:
-            ...
-
     def handLength(who):
         global dealerHand , playerHand
         if who == "player":
@@ -84,12 +78,41 @@ def Main():
         return length
 
     def checkStatus():
-        global playerHand
         if handValue("player") > 21:
             endgame("loss")
         elif handValue("player") == 21:
-            addDealer()
-    
+            checkAgainstDealer()
+
+    def addDealer():
+        global dealerHand , playerHand , deckDict , deck , freezeMovement
+        freezeMovement = True
+        slot = handLength("dealer")
+        deckIndex = 5 + slot
+        while handValue("dealer") < 17 and slot < 5 and deckIndex < len(deck):
+            dealerHand[slot] = [deck[deckIndex] , deckDict[deck[deckIndex]]]
+            if dealerHand[slot][1] == 1:
+                if handValue("dealer") + 10 <= 21:
+                    dealerHand[slot][1] = 11
+            slot += 1
+            deckIndex += 1
+            showCards()
+
+    def checkAgainstDealer():
+        addDealer()
+        if handValue("player") <= 21 and handValue("dealer") > 21:
+            endgame("win")
+        elif handValue("player") < handValue("dealer"):
+            endgame("loss")
+        elif handValue("player") > handValue("dealer"):
+            endgame("win")
+        elif handValue("player") == handValue("dealer"):
+            if handLength("player") > handLength("dealer"):
+                endgame("win")
+            elif handLength("player") < handLength("dealer"):
+                endgame("loss")
+            if handLength("player") == handLength("dealer"):
+                endgame("tie")
+
     def endgame(status):
         global freezeMovement , resultStatus , chips , bet , textSettings , running , roundOver
         freezeMovement = True
@@ -103,13 +126,16 @@ def Main():
             chips += bet * 2
         pygame.draw.polygon(screen,L_BLUE,((569,525),(569,475),(811,475),(811,525)))
         if resultStatus == "Loss":
-            screen.blit(textSettings.render(resultStatus,True,WHITE),(650,485))
+            textSurface = textSettings.render(resultStatus,True,WHITE)
+            screen.blit(textSurface,textSurface.get_rect(center=(690 , 500)))
         if resultStatus == "Draw":
-            screen.blit(textSettings.render(resultStatus,True,WHITE),(650,485))
+            textSurface = textSettings.render(resultStatus,True,WHITE)
+            screen.blit(textSurface,textSurface.get_rect(center=(690 , 500)))
         if resultStatus == "Win":
-            screen.blit(textSettings.render(resultStatus,True,WHITE),(650,485))
+            textSurface = textSettings.render(resultStatus,True,WHITE)
+            screen.blit(textSurface,textSurface.get_rect(center=(690 , 500)))
         pygame.display.flip()
-        time.sleep(5)
+        time.sleep(3)
         roundOver = True
         bet = 0
 
@@ -269,12 +295,12 @@ def Main():
                         givePlayerCard(4)
                 
                 if freezeBet and event.key == pygame.K_RETURN:
-                    checkDealer()
+                    checkAgainstDealer()
 
         #--- Start of each frame initialisations ---
         screen.fill(BG_YELLOW)
         pygame.draw.polygon(screen,BG_GREEN,((10,10),(10,990),(1370,990),(1370,10)))
-        pygame.display.set_caption("Harley's Blackjack v3.0 (In Development)")
+        pygame.display.set_caption("Harley's Blackjack v3.1.0")
         displayName = textSettings.render(f"{name}{chips}",True,WHITE)
         displayBet = textSettings.render(f"Bet: {bet}",True,WHITE)
         displayDealerName = textSettings.render("Dealer",True,WHITE)
