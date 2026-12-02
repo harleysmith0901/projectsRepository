@@ -68,7 +68,7 @@ def Main():
                                 bet = 0
                                 running = False
                                 return
-        cardsCounter += 1
+        cardsCounter = index + 1
         pygame.display.flip()
         checkStatus()
 
@@ -114,12 +114,7 @@ def Main():
         elif handValue("player") > handValue("dealer"):
             endgame("win")
         elif handValue("player") == handValue("dealer"):
-            if handLength("player") > handLength("dealer"):
-                endgame("win")
-            elif handLength("player") < handLength("dealer"):
-                endgame("loss")
-            if handLength("player") == handLength("dealer"):
-                endgame("tie")
+            endgame("tie")
 
     def endgame(status):
         global freezeMovement , resultStatus , chips , bet , textSettings , running , roundOver
@@ -285,6 +280,9 @@ def Main():
                         else:
                             chips += 10
                             bet -= 10
+                    if event.key == pygame.K_TAB:
+                        bet += chips
+                        chips = 0
 
                 if not freezeMovement:
                     if event.key == pygame.K_1 and cardsCounter == 0 and not freezeMovement: # shows first card
@@ -302,6 +300,8 @@ def Main():
                         givePlayerCard(3)
                     if event.key == pygame.K_5 and cardsCounter == 4 and not freezeMovement:
                         givePlayerCard(4)
+                        if handValue("player") <= 21:
+                            endgame("win")
                 
                 if freezeBet and event.key == pygame.K_RETURN:
                     checkAgainstDealer()
