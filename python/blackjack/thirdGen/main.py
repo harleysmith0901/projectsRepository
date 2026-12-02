@@ -111,6 +111,7 @@ def Main():
         pygame.display.flip()
         time.sleep(5)
         roundOver = True
+        bet = 0
 
     def showCards():
         global playerHand , PLAYER_COORDS , dealerHand , DEALER_COORDS
@@ -257,6 +258,7 @@ def Main():
                         if deckDict[temporaryDealer[0]] == 10 or deckDict[temporaryDealer[0]] == 1:
                             deck[-1] , deck[-2] = deck[-2] , deck[-1]
                         dealerHand[0] = [deck[-1] , deckDict[deck[-1]]]
+                        showCards()
                         givePlayerCard(0)
                         givePlayerCard(1)
                     if event.key == pygame.K_3 and cardsCounter == 2 and not freezeMovement:
@@ -291,6 +293,7 @@ def Main():
 #========== Game Running ==========
 while not bet + chips == 0:
     Main()
+pygame.quit()
 
-print("Thanks for playing\nYou can suggest new game ideas or found bugs at https://forms.gle/wBqDsYA1d9fx4rbX8")
+print("\nThanks for playing\nThe card .png(s) were found at https://github.com/hanhaechi/playing-cards\nYou can suggest new game ideas or found bugs at https://forms.gle/wBqDsYA1d9fx4rbX8\n")
 pygame.quit()
