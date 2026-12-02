@@ -51,12 +51,22 @@ def Main():
                     playerHand[index][1] = 1
                     freezeMovement = False
         cardsCounter += 1
-        if handValue("player") > 21:
-            endGame("loss")
+        checkStatus()
 
-    def endGame(status):
-        if status == "loss":
-            ...
+    def checkDealer():
+        global dealerHand , playerHand , deckDict , deck , freezeMovement
+        freezeMovement = True
+
+    def checkStatus():
+        global playerHand
+        if handValue("player") > 21:
+            endgame("loss")
+        elif handValue("player") == 21:
+            checkDealer()
+    
+    def endgame():
+        global freezeMovement
+        freezeMovement = True
 
     #========== Screen Creator ==========
     screen = pygame.display.set_mode((1380,1000))
@@ -186,16 +196,19 @@ def Main():
                             chips += 10
                             bet -= 10
                 if not freezeMovement:
-                    if event.key == pygame.K_1 and cardsCounter == 0: # shows first card
+                    if event.key == pygame.K_1 and cardsCounter == 0 and not freezeMovement: # shows first card
                         freezeBet = True
                         givePlayerCard(0)
                         givePlayerCard(1)
-                    if event.key == pygame.K_3 and cardsCounter == 2:
+                    if event.key == pygame.K_3 and cardsCounter == 2 and not freezeMovement:
                         givePlayerCard(2)
-                    if event.key == pygame.K_4 and cardsCounter == 3:
+                    if event.key == pygame.K_4 and cardsCounter == 3 and not freezeMovement:
                         givePlayerCard(3)
-                    if event.key == pygame.K_5 and cardsCounter == 4:
+                    if event.key == pygame.K_5 and cardsCounter == 4 and not freezeMovement:
                         givePlayerCard(4)
+                
+                if freezeBet and event.key == pygame.K_RETURN:
+                    checkDealer()
 
         #--- Start of each frame initialisations ---
         screen.fill(BG_YELLOW)
