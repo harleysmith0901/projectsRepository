@@ -100,8 +100,13 @@ def Main():
             chips += bet
         elif status == "win":
             resultStatus = "Win"
+            chips += bet * 2
         pygame.draw.polygon(screen,L_BLUE,((569,525),(569,475),(811,475),(811,525)))
         if resultStatus == "Loss":
+            screen.blit(textSettings.render(resultStatus,True,WHITE),(650,485))
+        if resultStatus == "Draw":
+            screen.blit(textSettings.render(resultStatus,True,WHITE),(650,485))
+        if resultStatus == "Win":
             screen.blit(textSettings.render(resultStatus,True,WHITE),(650,485))
         pygame.display.flip()
         time.sleep(5)
@@ -248,12 +253,12 @@ def Main():
                 if not freezeMovement:
                     if event.key == pygame.K_1 and cardsCounter == 0 and not freezeMovement: # shows first card
                         freezeBet = True
-                        playerHand[0] , playerHand[1] = [deck[0],deckDict[deck[0]]] , [deck[1],deckDict[deck[1]]]
-                        givePlayerCard(0)
-                        givePlayerCard(1)
+                        playerHand[0] , playerHand[1]= [deck[0] , deckDict[deck[0]]] , [deck[1] , deckDict[deck[1]]]
                         if deckDict[temporaryDealer[0]] == 10 or deckDict[temporaryDealer[0]] == 1:
                             deck[-1] , deck[-2] = deck[-2] , deck[-1]
                         dealerHand[0] = [deck[-1] , deckDict[deck[-1]]]
+                        givePlayerCard(0)
+                        givePlayerCard(1)
                     if event.key == pygame.K_3 and cardsCounter == 2 and not freezeMovement:
                         givePlayerCard(2)
                     if event.key == pygame.K_4 and cardsCounter == 3 and not freezeMovement:
@@ -276,10 +281,6 @@ def Main():
         screen.blit(displayDealerName,(60,390))
         #--- Display player / dealer hand ---
         showCards()
-        for i in range(5):
-            screen.blit(playerHand[i][0],PLAYER_COORDS[i])
-            screen.blit(dealerHand[i][0],DEALER_COORDS[i])
-        pygame.display.flip()
 
         #========== End of each frame lines ==========
         pygame.display.flip()
