@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buttons with JavaScript</title>
+</head>
+<body>
+    <style>
+        .front{
+            width: 5cm;
+            height: 4cm;
+            border-style: solid;
+            border-top-color: #858585;
+            border-left-color: #858585;
+            border-bottom-color: #505050;
+            border-right-color: #505050;
+            border-width: 5px;
+            background-color: rgb(0, 0, 112);
+            text-align: center;
+        }
+        .small{
+            display: inline-block;
+            width: auto;
+            flex-wrap: wrap;
+            padding: 5px;
+            background-color: #ffffff;
+            border-style: solid;
+            border-top-color: #858585;
+            border-left-color: #858585;
+            border-bottom-color: #505050;
+            border-right-color: #505050;
+            border-width: 5px;
+        }
+        #modalCloseBox{
+            border-style: none;
+            background-color: rgb(0, 0, 112);
+        }
+        #modal-box{
+            height: 5cm;
+        }
+    </style>
+    <p><a href="../../index.html">&lt;&lt;</a> <a href="../js_homepage.html">Go back</a></p>
+    <h1>Button testings</h1>
+    <br>
+    <button class="front" onclick='popup()' id='button'><div class="small">Click to pop up</div></button>
+    <hr>
+    <button onclick="change()" id="change">Click to change</button><p></p>
+    <button class="front" onclick="changeback()" id="changeback"><div class="small">Click to change the other button back</div></button>
+    <hr>
+    <button class="front" onmouseenter="enter()" onmouseleave="setTimeout(exit , 100)"><div class="small">Hover for an image</div></button><div id="image"></div>
+    <script id="new_script" src="newJS.js"></script>
+    <hr>
+    <button class="front" class="openButton" commandFor="modal-box" command="show-modal"><div class="small">Click for modal box</div></button>
+        <dialog class="front" class="modal" id="modal-box">
+            <button class="close-btn" commandFor="modal-box" command="close" id="modalCloseBox"><di class="small">&times;</di></button>
+            <div class="small">
+            <h2>Hello World!</h2>
+            <p>this is a 'modal box'</p>
+            </div>
+        </dialog>
+</body>
+<body>
+    <style>
+        .bottomOfPageGap{
+            height: 1000px
+        }
+    </style>
+    <div class="bottomOfPageGap"></div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.change {
+    display: flex;
+    height: 100vh;
+}
+.split {
+    width: 2px;
+    background-color: #000000;
+    height: 100%;
+}
+.content {
+    flex: 1;
+    padding: 20px;
+}

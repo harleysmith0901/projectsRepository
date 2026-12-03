@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Harley's HTML test space</title>
+	</head>
+	<body>
+		<p><a href="../index.html">Go back</a></p>
+		<!-- Headings -->
+		<h1>Heading one</h1>
+		<h2>Heading two</h2>
+		<h3>Heading three</h3>
+		<h4>Heading four</h4>
+		<h5>Heading five</h5>
+		<h6>Heading six</h6>
+		<br>
+		<hr>
+		<br>
+
+		<!-- Paragraphs -->
+			<h3>Paragraphs</h3>
+
+			<!-- <hr> adds a horizontal line across page and <br> just simply leaves a line -->
+			<p>This is a paragraph</p>
+			<!-- if you want random text in html you can use on a '<p>' , 'lorem' then press TAB --> 
+			<p>
+				Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+				tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+				quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+				consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+				cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+				proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+			</p>
+			<p>
+				<!-- seperate <p>'s' also automatically 'paragraphs' themselves leaving a gap -->
+				as you can see here (for context press f12 )
+			</p>
+			<!-- you can 'bold' characters with 'in line' commands like <strong> -->
+			<p>
+				<strong>like this</strong> , also 'abc123' and '<strong>abc123</strong>' (for context press f12)
+			</p>
+			<!-- to make text 'itallic' <em> -->
+			<p>
+				<em>like this</em> , also 'abc123' and '<em>abc123</em>' (for context press f12)
+			</p>
+			<!-- links are made with <a> tags and a ' href="" ' attribute (where the inverted commas should have a url), also to open it up on a different page, in the og <a> code, you need to add ' target="_blank" ' but dont if its going to the same website -->
+			<p>
+				<a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Press this to showcase a link</a>
+			</p>
+			<br>
+			<hr>
+			<br>
+
+
+			<!-- lists -->
+			<h3>Lists</h3>
+				<!-- unordered lists have a <ul> tag -->
+					<p>Unordered list : </p>
+					<ul>
+						<li>List item 1</li>
+						<li>List item 2</li>
+						<li>List item 3</li>
+					</ul>
+
+				<!-- ordered lists have the <ol> tag -->
+					<p>Ordered list : </p>
+					<ol>
+						<li>List item 1</li>
+						<li>List item 2</li>
+						<li>List item 3</li>
+					</ol>
+					<br>
+					<hr>
+					<br>
+
+
+
+			<!-- tables -->
+				<h3>Tables</h3>
+				<table>
+					<thead>
+						<tr>
+							<th>Show</th>
+							<th>IMDB Rating</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>Breaking Bad</td>
+							<td>9.5/10</td>
+						</tr>
+						<tr>
+							<td>Dexter</td>
+							<td>8.6/10</td>
+						</tr>
+						<tr>
+							<td>Better Call Saul</td>
+							<td>9.0/10</td>
+						</tr>						
+					</tbody>
+				</table>
+
+				<br>
+				<hr>
+				<br>
+
+
+
+
+
+			<!-- forms -->
+				<!-- for a form to have an actual use that isnt meerly testing, PHP is needed as standalone HTML cant provide this -->
+				<h3>Forms</h3>
+				<form action="" method="POST">
+					<label>First name</label>
+					<input type="text" name="FirstName" placeholder="Enter First Name">
+					<br>
+					<br>
+					<label>Last name</label>
+					<input type="text" name="LastName" placeholder="Enter Last Name">
+					<br>
+					<br>
+					<label>Email</label>
+					<input type="email" name="Email" placeholder="Enter Email">
+					<br>
+					<br>
+					<label>Message ( can be resized and made bigger at the bootom right )</label>
+					<textarea type="message" name="message" placeholder="Enter Message" ></textarea>
+					<br>
+					<br>
+					<label>Gender</label>
+						<select>
+							<option value="preferNotToSay">Prefer not to say</option>
+							<option value="male">Male</option>
+							<option value="female">Female</option>
+							<option value="other">Other</option>
+						</select>
+					<br>
+					<br>
+					<label>Age: </label>
+					<input type="number" name="age" >
+					<br>
+					<br>
+					<label>Birthday: </label>
+					<input type="date" name="birthday">
+					<br>
+					<br>
+					<label>Choose a random number: </label>
+					<input type="number" name="ranNumber" value="0">
+					<br>
+					<br>
+					<input type="submit" name="submit" value="submit">
+
+				</form>
+				<br>
+				<hr>	
+				<br>
+
+
+
+
+
+
+			<!-- buttons -->
+				<!-- javascript is needed for buttons to actually do something -->
+				<h3>Buttons</h3>
+				<button>Click me</button>
+			<br>
+			<hr>
+			<br>
+
+
+
+
+			<!-- images -->
+				<!-- it knows what the image is since its in the same folder but if its in another folder in this same folder it has to be directed there with a '/' and 'alt' is used if the image isnt found , width and hight are decided shown below in pixels (if you just change one, the other automatically changes too-->
+				<h3>Images</h3>
+				<p>Just a picture of tiger</p>
+				<img src="images/tiger.jpg" alt="Image not found" width="300">
+				<br>
+
+				<!-- an image can also have a link -->
+				<p>click the picture to send you to the websearch</p>
+				<a href="https://www.google.com/search?sca_esv=5108c5d7485823d0&rlz=1C5KXLH_enGB1224GB1224&sxsrf=APpeQnucnIt37kztrQ8TzmrOgMQQk-of1w:1786573296966&udm=2&fbs=ABfTbFVyMZGZf1hfvX9uKjN_-G8cqCQj_06QnZs315LoFmPf5bBLHMJ0vMQmTbuI72DM7jkCMzF6tiD-p-0w1wJ8QXOpatx0Vkldwpt1Xs0WJvV6Me_Aw_IoeGCde4DobcPTxz71Bf9_37Yzhegn6tx9gqQrXAgVdnT5oQUil8JFG7KW1WbLdQbEsTjzt-Cps_-C0-l2VBXdXANtRQdLopJZVZkOE7KWjQ&q=apple&sa=X&ved=2ahUKEwj2_euVkJyWAxXFT0EAHbj_DQkQtKgLegQIHxAB&biw=500&bih=888&dpr=2#sv=CAMSURoyKhBlLW0ya0NoQzBZa2tnbnZNMg5tMmtDaEMwWWtrZ252TToOZDV2RXlXcHBiZnkxeE0gBCoXCgFzEhBlLW0ya0NoQzBZa2tnbnZNGAEwARgHILSNurYBSggQARgBIAEoAQ" target="_blank">
+					<img src="images/apple.jpg" width="300">
+				</a>
+				<br>
+
+				<!-- you can also direct the browser to open the image (not the webpage) -->
+				<p>click the picture for your browser to show specifically that picture</p>
+				<a href="pine.jpg" alt="pine.jpg" target="_blank">
+					<img src="pine.jpg" width="300">
+				</a>
+				<br>
+				<hr>
+				<br>
+
+
+
+
+			<!-- quotations -->
+				<h3>Quotations</h3>
+				<!-- a block quote doesnt do much besides from formatting -->
+				<h6>Block quote</h6>
+				<blockquote>
+					Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+					tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+					quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+					consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+					cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
+					proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+				</blockquote>
+				<br>
+				<br>
+
+				<!-- abreviations -->
+				<h6>Abreviation</h6>
+
+				<p>
+					My favourite show is <abbr title="Breaking Bad">BrBa</abbr>
+					<br><br><em>Hover over BrBa to see what it stands for ( it takes some time )</em>
+				</p>
+
+
+
+
+
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<br>
+		<hr>
+		<br>
+		<footer>
+			I learnt everything from this page by <a href="https://www.youtube.com/@TraversyMedia" target="_blank">Traversy Media</a>from the youtube video below
+			<br>
+			<br>
+			<a href="https://www.youtube.com/watch?v=UB1O30fR-EE&t=0s" target="_blank"><img src="images/video.jpg" width="500"></a>
+		<div style="margin-top:500px"></div>
+	</body>
+</html>

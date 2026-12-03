@@ -1,0 +1,172 @@
+h3{
+    cursor: default;
+}
+.box{
+    margin: 10px;
+    background-color: rgb(0, 0, 129);
+    border-top-color: rgb(100, 100, 100);
+    border-left-color: rgb(100,100,100);
+    border-bottom-color: rgb(50, 50, 50);
+    border-right-color: rgb(50, 50, 50);
+    width: 200px;
+    height: 200px;
+    border-radius: 5%;
+    border-width: 5px;
+    border-style: solid;
+}
+.small{
+    font-size: xx-small;
+}
+#hideLink{
+    font-style: normal;
+    color: black;
+    text-decoration: none;
+    cursor: default;
+}
+#alias{
+    cursor: alias;
+}
+#all-scroll{
+    cursor: all-scroll;
+}
+#auto{
+    cursor: auto;
+}
+#cell{
+    cursor: cell;
+}
+#col-resize{
+    cursor: col-resize;
+}
+#context-menu{
+    cursor: context-menu;
+}
+#copy{
+    cursor: copy;
+}
+#crosshair{
+    cursor: crosshair;
+}
+#default{
+    cursor: default;
+}
+#e-resize{
+    cursor: e-resize;
+}
+#ew-resize{
+    cursor: ew-resize;
+}
+#grab{
+    cursor: grab;
+}
+#grabbing{
+    cursor: grabbing;
+}
+#help{
+    cursor: help;
+}
+#move{
+    cursor: move;
+}
+#n-resize{
+    cursor: n-resize;
+}
+#ne-resize{
+    cursor: ne-resize;
+}
+#nesw-resize{
+    cursor: nesw-resize;
+}
+#no-drop{
+    cursor: no-drop;
+}
+#none{
+    cursor: none;
+}
+#not-allowed{
+    cursor: not-allowed;
+}
+#ns-resize{
+    cursor: ns-resize;
+}
+#nw-resize{
+    cursor: nw-resize;
+}
+#nwse-resize{
+    cursor: nwse-resize;
+}
+#pointer{
+    cursor: pointer;
+}
+#progress{
+    cursor: progress;
+}
+#row-resize{
+    cursor: row-resize;
+}
+#s-resize{
+    cursor: s-resize;
+}
+#se-resize{
+    cursor: se-resize;
+}
+#sw-resize{
+    cursor: sw-resize;
+}
+#text{
+    cursor: text;
+}
+#unset{
+    cursor: unset;
+}
+#vertical-text{
+    cursor: vertical-text;
+}
+#w-resize{
+    cursor: w-resize;
+}
+#wait{
+    cursor: wait;
+}
+#zoom-in{
+    cursor: zoom-in;
+}
+#zoom-out{
+    cursor: zoom-out;
+}
+#inherit{
+    cursor: inherit;
+}
+#initial{
+    cursor: initial;
+}
+#unset{
+    cursor: unset;
+}
+#-moz-grab{
+    cursor: -moz-grab;
+}
+#-moz-grabbing{
+    cursor: -moz-grabbing;
+}
+#-moz-zoom-in{
+    cursor: -moz-zoom-in;
+}
+#-moz-zoom-out{
+    cursor: -moz-zoom-out;
+}
+#-webkit-grab{
+    cursor: -webkit-grab;
+}
+#-webkit-grabbing{
+    cursor: -webkit-grabbing;
+}
+#-webkit-zoom-in{
+    cursor: -webkit-zoom-in;
+}
+#-webkit-zoom-out{
+    cursor: -webkit-zoom-out;
+}
+h3{
+    cursor: default;
+}
