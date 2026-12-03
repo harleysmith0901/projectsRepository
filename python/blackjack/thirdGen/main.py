@@ -8,7 +8,7 @@ while True: # Name validation
         print("Please enter a name")
         continue
     break
-print("\n========== KeyBinds ==========\n[BACKSPACE]   | Exit window\n[UP_ARROW]    | Increase bet by 100\n[RIGHT_ARROW] | Increase bet by 10\n[DOWN_ARROW]  | Decrease bet by 100\n[LEFT_ARROW]  | Decrease bet by 10\n[ENTER]       | Stand and compare cards with the dealer\n1             | Play the first two cards\n3             | Play the third card\n4             | Play the fourth card\n5             | Play the fith card\ne             | Choose the new ace to be 11 (if applicable)\no             | Choose the new ace to be 1 (if applicable)")
+print("\n========== KeyBinds ==========\n[BACKSPACE]   | Exit window\n[LEFT_SHIFT]  | Go all out (decrease bet to 0)\n[RIGHT_SHIFT] | Go all in (increase bet to its max)\n[UP_ARROW]    | Increase bet by 100\n[RIGHT_ARROW] | Increase bet by 10\n[DOWN_ARROW]  | Decrease bet by 100\n[LEFT_ARROW]  | Decrease bet by 10\n[ENTER]       | Stand and compare cards with the dealer\n1             | Play the first two cards\n3             | Play the third card\n4             | Play the fourth card\n5             | Play the fith card\ne             | Choose the new ace to be 11 (if applicable)\no             | Choose the new ace to be 1 (if applicable)")
 time.sleep(5)
 
 #========== Window Creation ==========
@@ -280,9 +280,12 @@ def Main():
                         else:
                             chips += 10
                             bet -= 10
-                    if event.key == pygame.K_TAB:
+                    if event.key == pygame.K_RSHIFT: # All in
                         bet += chips
                         chips = 0
+                    if event.key == pygame.K_LSHIFT: # All out
+                        chips += bet
+                        bet = 0                    
 
                 if not freezeMovement:
                     if event.key == pygame.K_1 and cardsCounter == 0 and not freezeMovement: # shows first card
