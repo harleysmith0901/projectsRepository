@@ -31,7 +31,9 @@ In (Windows) Files or (Mac) Finder , navigate to the folder that this opened .zi
 Back in (Mac) Terminal or (Windows) Powershell run these commands to move to the desktop (compatible for both systems):
  - cd Desktop
  - cd thirdGen
-If the 'cd third gen throws an error, try:
+
+If the 'cd thirdGen' throws an error, try:
+
  - cd thirdGen.zip
 then
  - cd thirdGen
