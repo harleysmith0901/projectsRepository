@@ -39,7 +39,7 @@
     align-content: center;
     border-style: none;
 }
-#navBase #content a:hover {
+#navBase #content a:hover , button:hover {
     border-style: solid;
     border-color: rgb(50, 50, 50);
     border-width: 5px;
@@ -56,5 +56,5 @@
 }
 
 #navBase #content .allowLonger{
-    width: 10vw;
+    width: 15vw;
 }
