@@ -33,8 +33,8 @@ Back in (Mac) Terminal or (Windows) Powershell run these commands to move to the
  - cd thirdGen
 
 If the 'cd thirdGen' throws an error, try:
-
  - cd thirdGen.zip
+
 then
  - cd thirdGen
 #
