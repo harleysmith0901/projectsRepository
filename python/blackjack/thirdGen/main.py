@@ -313,7 +313,7 @@ def Main():
         #--- Start of each frame initialisations ---
         screen.fill(BG_YELLOW)
         pygame.draw.polygon(screen,BG_GREEN,((10,10),(10,990),(1370,990),(1370,10)))
-        pygame.display.set_caption("Harley's Blackjack v3.1.1")
+        pygame.display.set_caption("Harley's Blackjack v3.1.2")
         displayName = textSettings.render(f"{name}{chips}",True,WHITE)
         displayBet = textSettings.render(f"Bet: {bet}",True,WHITE)
         displayDealerName = textSettings.render("Dealer",True,WHITE)
